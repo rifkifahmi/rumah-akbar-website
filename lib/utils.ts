@@ -6,6 +6,8 @@ export const formatCurrency = (amount: number): string => {
   }).format(amount)
 }
 
+export const RESERVASI_URL = 'https://reservasi.rumahakbar.com/#pesan'
+
 export const generateWhatsAppUrl = (message?: string): string => {
   const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '6287784786101'
   const defaultMessage = process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE || 

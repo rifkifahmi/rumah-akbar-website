@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { generateWhatsAppUrl } from '@/lib/utils'
+import { RESERVASI_URL } from '@/lib/utils'
 
 const YOUTUBE_VIDEO_ID = 'oer8AAAzWjw'
 
@@ -111,12 +111,10 @@ Mengapa Memilih Rumah Akbar Guest House? </h2>
       className="mt-16 text-center"
     >
       <a
-        href={generateWhatsAppUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={RESERVASI_URL}
         className="inline-block px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors"
       >
-        📱Tanya Ketersediaan Sekarang
+        📅 Cek Ketersediaan & Pesan Sekarang
       </a>
     </motion.div>
   </div>

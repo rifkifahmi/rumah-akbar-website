@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { generateWhatsAppUrl } from '@/lib/utils'
+import { RESERVASI_URL } from '@/lib/utils'
 
 export default function FinalCTA() {
   return (
@@ -28,14 +28,12 @@ export default function FinalCTA() {
         </motion.p>
 
         <motion.a
-          href={generateWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={RESERVASI_URL}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           className="inline-block px-8 py-4 bg-accent text-primary font-bold rounded-lg"
         >
-          📱 Tanya Ketersediaan Sekarang
+          📅 Cek Ketersediaan & Pesan Sekarang
         </motion.a>
 
       </div>

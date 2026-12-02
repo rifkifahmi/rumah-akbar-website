@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import Image from 'next/image'
-import { generateWhatsAppUrl } from '@/lib/utils'
+import { RESERVASI_URL } from '@/lib/utils'
 
 const GALLERY_IMAGES = [
   {
@@ -126,17 +126,15 @@ export default function Gallery() {
           </h3>
 
           <p className="text-gray-600 mb-8 max-w-xl mx-auto">
-            Hubungi kami sekarang untuk mengecek ketersediaan tanggal,
-            harga terbaru, dan promo menginap.
+            Cek tanggal yang masih tersedia dan pesan langsung,
+            atau hubungi kami lewat WhatsApp untuk harga dan promo.
           </p>
 
           <a
-            href={generateWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={RESERVASI_URL}
             className="inline-block px-8 py-4 bg-accent text-primary font-bold rounded-lg hover:bg-accent/90 transition"
           >
-            📱 Tanya Ketersediaan
+            📅 Cek Ketersediaan & Pesan
           </a>
         </div>
 

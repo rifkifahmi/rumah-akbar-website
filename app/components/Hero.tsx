@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import Image from 'next/image'
-import { generateWhatsAppUrl } from '@/lib/utils'
+import { RESERVASI_URL } from '@/lib/utils'
 
 export default function Hero() {
 const scrollToNext = () => {
@@ -112,12 +112,10 @@ return ( <section
       className="mb-4"
     >
       <a
-        href={generateWhatsAppUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={RESERVASI_URL}
         className="inline-block w-full md:w-auto px-8 py-4 bg-accent text-primary font-semibold rounded-lg hover:bg-accent/90 transition"
       >
-        📱 Tanya Ketersediaan
+        📅 Cek Ketersediaan & Pesan
       </a>
     </motion.div>
 
