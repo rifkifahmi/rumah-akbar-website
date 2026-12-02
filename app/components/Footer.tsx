@@ -1,52 +1,59 @@
+import { MapPin, Phone } from 'lucide-react'
+
+const LINKS = [
+  { label: 'Galeri', href: '#gallery' },
+  { label: 'Fasilitas', href: '#facilities' },
+  { label: 'Harga', href: '#pricing' },
+  { label: 'Lokasi', href: '#location' },
+  { label: 'FAQ', href: '#faq' },
+]
+
+const PLATFORM = [
+  { label: 'Pesan Online', href: 'https://reservasi.rumahakbar.com/#pesan' },
+  { label: 'Airbnb', href: 'https://www.airbnb.co.id/rooms/1638853659702945196' },
+  { label: 'Booking.com', href: 'https://www.booking.com/hotel/id/rumah-akbar-villa-taliwang.id.html' },
+  { label: 'WhatsApp', href: 'https://wa.me/6287784786101' },
+]
+
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-white py-10">
-      <div className="max-w-6xl mx-auto px-6 text-center">
-
-        <h3 className="text-2xl font-bold mb-2">
-          Rumah Akbar Guest House
-        </h3>
-
-        <p className="text-gray-400 mb-4">
-          Villa Privat Dekat Pantai Balad Taliwang
-        </p>
-
-        <div className="space-y-2 text-gray-300">
-          <p>📱 0877-8478-6101</p>
-          <p>📍 Pantai Balad, Taliwang, Sumbawa Barat</p>
+    <footer className="bg-ink text-white">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent font-display text-lg font-extrabold text-ink">RA</span>
+            <h3 className="font-display text-2xl font-extrabold">Rumah Akbar Guest House</h3>
+          </div>
+          <p className="mt-4 max-w-sm text-white/70">Villa privat dekat Pantai Balad Taliwang untuk keluarga dan wisatawan.</p>
+          <ul className="mt-5 space-y-2 text-white/80">
+            <li className="flex items-center gap-2"><Phone size={18} className="text-accent" /> 0877-8478-6101</li>
+            <li className="flex items-center gap-2"><MapPin size={18} className="text-accent" /> Pantai Balad, Taliwang, Sumbawa Barat</li>
+          </ul>
         </div>
 
-        <div className="mt-6 flex justify-center gap-6">
-          <a
-            href="https://www.airbnb.co.id/rooms/1638853659702945196"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Airbnb
-          </a>
+        <nav aria-label="Menu footer">
+          <h4 className="font-display font-bold text-accent">Jelajahi</h4>
+          <ul className="mt-4 space-y-2.5">
+            {LINKS.map((l) => (
+              <li key={l.href}><a href={l.href} className="text-white/80 transition hover:text-white">{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
 
-          <a
-            href="https://www.booking.com/hotel/id/rumah-akbar-villa-taliwang.id.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Booking.com
-          </a>
-
-          <a
-            href="https://wa.me/6287784786101"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
-        </div>
-
-        <div className="mt-8 text-sm text-gray-500">
-          © 2026 Rumah Akbar Guest House
-        </div>
-
+        <nav aria-label="Cara memesan">
+          <h4 className="font-display font-bold text-accent">Pesan</h4>
+          <ul className="mt-4 space-y-2.5">
+            {PLATFORM.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target={l.href.includes('rumahakbar') ? undefined : '_blank'} rel="noopener noreferrer" className="text-white/80 transition hover:text-white">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
+      <div className="border-t border-white/10 py-5 text-center text-sm text-white/50">© 2026 Rumah Akbar Guest House</div>
     </footer>
   )
 }

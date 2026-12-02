@@ -2,79 +2,56 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { FAQ as FAQ_DATA } from '@/lib/constants'
+import { Reveal, SectionTitle } from './ui'
 
 export default function FAQ() {
-  const [openId, setOpenId] = useState<number | null>(null)
+  const [openId, setOpenId] = useState<number | null>(FAQ_DATA[0]?.id ?? null)
 
   return (
-    <section id="faq" className="py-20 bg-light">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold text-primary mb-4">Pertanyaan Umum</h2>
-          <p className="text-gray-600">
-            Jawaban untuk pertanyaan yang sering diajukan oleh calon tamu
-          </p>
-        </motion.div>
+    <section id="faq" className="bg-sand py-20 md:py-28">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <SectionTitle eyebrow="Pertanyaan umum" title="Yang sering ditanyakan calon tamu." center>
+          Jawaban singkat sebelum Anda memesan.
+        </SectionTitle>
 
-        {/* FAQ Accordion */}
-        <div className="space-y-4">
-          {FAQ_DATA.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="bg-white rounded-lg overflow-hidden border-2 border-transparent hover:border-accent transition-colors"
-            >
-              <button
-                onClick={() => setOpenId(openId === item.id ? null : item.id)}
-                className="w-full px-6 py-4 flex items-center justify-between hover:bg-light transition-colors"
-              >
-                {/* Question */}
-                <span className="font-semibold text-primary text-left">
-                  {item.question}
-                </span>
-
-                {/* Icon */}
-                <motion.div
-                  animate={{ rotate: openId === item.id ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-shrink-0 ml-4"
-                >
-                  <ChevronDown size={24} className="text-accent" />
-                </motion.div>
-              </button>
-
-              {/* Answer */}
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{
-                  height: openId === item.id ? 'auto' : 0,
-                  opacity: openId === item.id ? 1 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
-              >
-                <div className="px-6 py-4 bg-light border-t border-gray-200">
-                  <p className="text-gray-700 leading-relaxed">{item.answer}</p>
+        <div className="space-y-3">
+          {FAQ_DATA.map((item, index) => {
+            const open = openId === item.id
+            return (
+              <Reveal key={item.id} delay={index * 0.04}>
+                <div className={`overflow-hidden rounded-2xl bg-white ring-1 transition ${open ? 'shadow-lg shadow-primary/10 ring-lagoon' : 'ring-ink/5'}`}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(open ? null : item.id)}
+                    aria-expanded={open}
+                    aria-controls={`faq-${item.id}`}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <span className="font-display text-lg font-bold text-primary">{item.question}</span>
+                    <motion.span
+                      animate={{ rotate: open ? 45 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${open ? 'bg-accent text-ink' : 'bg-foam text-ocean'}`}
+                    >
+                      <Plus size={20} />
+                    </motion.span>
+                  </button>
+                  <motion.div
+                    id={`faq-${item.id}`}
+                    initial={false}
+                    animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="px-6 pb-6 leading-relaxed text-ink/75">{item.answer}</p>
+                  </motion.div>
                 </div>
-              </motion.div>
-            </motion.div>
-          ))}
+              </Reveal>
+            )
+          })}
         </div>
-
-        {/* Still have questions */}
-        
       </div>
     </section>
   )

@@ -8,12 +8,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: '#001F3F', // Navy
-        accent: '#D4AF37', // Gold
-        light: '#F8F9FA', // Light gray
+        // Gaya "pantai tropis"
+        primary: '#0B4A63', // biru laut dalam
+        ink: '#06303F', // teks gelap kebiruan
+        ocean: '#0E7490',
+        lagoon: '#22B8C4', // pirus
+        foam: '#E8F7F8', // buih
+        sand: '#FBF4E6', // pasir terang
+        'sand-deep': '#F3E5C8',
+        accent: '#FFB020', // kuning matahari
+        coral: '#FF6F59',
+        light: '#FBF4E6',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

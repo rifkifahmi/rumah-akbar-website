@@ -1,139 +1,84 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, MapPin, Star } from 'lucide-react'
 import Image from 'next/image'
-import { RESERVASI_URL } from '@/lib/utils'
+import { RESERVASI_URL, generateWhatsAppUrl } from '@/lib/utils'
+import { Wave } from './ui'
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay },
+})
 
 export default function Hero() {
-const scrollToNext = () => {
-document.getElementById('gallery')?.scrollIntoView({
-behavior: 'smooth',
-})
-}
+  return (
+    <section id="home" className="relative isolate overflow-hidden text-white">
+      <Image
+        src="/images/gallery/02-eksterior-rumah-akbar-cover.png.png"
+        alt="Rumah Akbar Guest House, rumah putih dengan halaman luas dan hammock"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      {/* Warna laut di atas foto, supaya tulisan terbaca */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-primary/50 to-ink/85" />
 
-return ( <section
-   id="home"
-  className="relative min-h-[75vh] md:min-h-screen flex items-center justify-center overflow-hidden text-white py-12" >
-{/* Background */} <Image
-     src="/images/gallery/02-eksterior-rumah-akbar-cover.png.png"
-     alt="Rumah Akbar Guest House"
-     fill
-     priority
-     className="object-cover"
-   />
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-black/60" />
+      <div className="mx-auto flex min-h-[92svh] max-w-6xl flex-col justify-end px-4 pb-28 pt-32 sm:px-6 md:pb-36">
+        <motion.p
+          {...fade(0.05)}
+          className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur-md"
+        >
+          <MapPin size={16} className="text-accent" /> Private Family Stay · Pantai Balad, Taliwang
+        </motion.p>
 
-  {/* Content */}
- <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-20 md:pt-0">
+        <motion.h1
+          {...fade(0.15)}
+          className="mt-5 max-w-3xl font-display text-5xl font-extrabold leading-[1.02] sm:text-6xl md:text-7xl"
+        >
+          Rumah Akbar <span className="text-accent">Guest House</span>
+        </motion.h1>
 
-    {/* Tagline */}
-    <motion.p
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="text-accent uppercase tracking-[5px] text-sm font-semibold mb-4"
-    >
-      Private Family Stay
-    </motion.p>
+        <motion.p {...fade(0.25)} className="mt-5 max-w-xl text-xl text-white/90">
+          Villa privat dekat Pantai Balad Taliwang untuk keluarga &amp; wisatawan. Seluruh rumah untuk Anda,
+          cukup berjalan kaki ke pantai.
+        </motion.p>
 
-    {/* Title */}
-    <motion.h1
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="text-[2.2rem] md:text-6xl font-bold mb-4"
-    >
-      Rumah Akbar Guest House
-    </motion.h1>
+        <motion.div {...fade(0.35)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div>
+            <p className="text-sm text-white/75">Mulai dari</p>
+            <p className="font-display text-4xl font-extrabold text-accent sm:text-5xl">
+              Rp650.000
+              <span className="ml-2 text-base font-medium text-white/80">/ malam · hingga 4 tamu</span>
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 font-semibold backdrop-blur-md">
+            <Star size={18} className="fill-accent text-accent" /> Rating 5,0 dari tamu
+          </div>
+        </motion.div>
 
-    {/* Subtitle */}
-    <motion.p
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.2 }}
-      className="text-xl md:text-2xl text-gray-200 mb-4"
-    >
-      Villa Privat Dekat Pantai Balad Taliwang untuk Keluarga & Wisatawan
-    </motion.p>
-
-    {/* Location */}
-   
-
-    {/* Trust Badge */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.4 }}
-      className="flex justify-center mb-6"
-    >
-      <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2">
-        ⭐ Rating 5.0 dari Tamu
+        <motion.div {...fade(0.45)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={RESERVASI_URL} className="btn-sun text-lg">
+            📅 Cek Ketersediaan &amp; Pesan
+          </a>
+          <a href={generateWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            Tanya lewat WhatsApp
+          </a>
+        </motion.div>
+        <p className="mt-4 text-sm text-white/75">Tersedia pemesanan langsung, Airbnb, dan Booking.com</p>
       </div>
-    </motion.div>
 
-    {/* Price Card */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5 }}
-      className="inline-block mb-6"
-    >
-      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-6 py-4">
-        <p className="text-gray-300 text-sm mb-1">
-          Mulai dari
-        </p>
-
-        <h2 className="text-2xl md:text-4xl font-bold text-accent">
-          Rp650.000
-        </h2>
-
-      <p className="text-gray-300 mt-1 text-sm">
-          per malam • hingga 4 tamu
-        </p>
-      </div>
-    </motion.div>
-
-    {/* Info Booking */}
-    <motion.p
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.6 }}
-      className="text-sm text-gray-300 mb-4"
-    >
-      Tersedia pemesanan langsung, Airbnb, dan Booking.com
-    </motion.p>
-
-    {/* CTA */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.7 }}
-      className="mb-4"
-    >
       <a
-        href={RESERVASI_URL}
-        className="inline-block w-full md:w-auto px-8 py-4 bg-accent text-primary font-semibold rounded-lg hover:bg-accent/90 transition"
+        href="#gallery"
+        aria-label="Turun ke galeri"
+        className="absolute bottom-16 left-1/2 hidden -translate-x-1/2 animate-bounce text-white/80 md:block"
       >
-        📅 Cek Ketersediaan & Pesan
+        <ChevronDown size={30} />
       </a>
-    </motion.div>
 
-  </div>
-
-  {/* Scroll Down */}
-  <motion.button
-    animate={{ y: [0, 10, 0] }}
-    transition={{
-      duration: 2,
-      repeat: Infinity,
-    }}
-    onClick={scrollToNext}
-    className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20"
-  >
-    <ChevronDown size={32} />
-  </motion.button>
-</section>
-
-)
+      <Wave className="absolute bottom-0 left-0 text-sand" />
+    </section>
+  )
 }

@@ -2,80 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  @apply transition-colors duration-300;
-}
-
 html {
   scroll-behavior: smooth;
 }
-
-body {
-  @apply bg-white text-gray-900;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* Scrollbar styling */
+body {
+  @apply bg-sand text-ink antialiased;
+}
+
+/* Bagian yang dituju menu tidak tertutup header */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 ::-webkit-scrollbar {
   @apply w-2;
 }
-
 ::-webkit-scrollbar-track {
-  @apply bg-gray-200;
+  @apply bg-sand-deep;
 }
-
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary rounded-full;
+  @apply bg-ocean rounded-full;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary/80;
-}
-
-/* Selection color */
 ::selection {
-  @apply bg-primary/20 text-primary;
+  @apply bg-lagoon/30 text-ink;
 }
 
-/* Custom animations */
-@keyframes fadeIn {
-  from {
-    @apply opacity-0;
-  }
-  to {
-    @apply opacity-100;
-  }
+/* Tombol */
+.btn-sun {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-bold text-ink shadow-lg shadow-accent/30 transition hover:-translate-y-0.5 hover:bg-[#ffc24d];
 }
-
-@keyframes slideUp {
-  from {
-    @apply translate-y-5 opacity-0;
-  }
-  to {
-    @apply translate-y-0 opacity-100;
-  }
+.btn-ocean {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-ocean;
 }
-
-/* Utility classes */
-.gradient-primary {
-  @apply bg-gradient-to-r from-primary to-primary/80;
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/60 px-7 py-3 font-semibold text-white transition hover:bg-white/15;
 }
-
-.gradient-accent {
-  @apply bg-gradient-to-r from-accent to-accent/80;
-}
-
-.btn-primary {
-  @apply px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors;
-}
-
-.btn-accent {
-  @apply px-6 py-3 bg-accent text-primary rounded-lg font-semibold hover:bg-accent/90 transition-colors;
-}
-
-.card {
-  @apply bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow;
-}
-
-.section-padding {
-  @apply py-16 md:py-20;
+.btn-line {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary/25 px-6 py-3 font-semibold text-primary transition hover:border-primary hover:bg-primary/5;
 }

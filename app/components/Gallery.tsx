@@ -1,180 +1,132 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import Image from 'next/image'
 import { RESERVASI_URL } from '@/lib/utils'
+import { Reveal, SectionTitle } from './ui'
 
 const GALLERY_IMAGES = [
-  {
-    id: 2,
-    title: 'Eksterior Rumah',
-    src: '/images/gallery/02-eksterior-rumah-akbar-cover.png.png',
-  },
-  {
-    id: 4,
-    title: 'Ruang Keluarga',
-    src: '/images/gallery/04-living-room-main.png',
-  },
-  {
-    id: 8,
-    title: 'Kamar Tidur Utama',
-    src: '/images/gallery/08-bedroom-master.png',
-  },
-  {
-    id: 9,
-    title: 'Kamar Tidur Twin',
-    src: '/images/gallery/09-bedroom-twin.png',
-  },
-  {
-    id: 10,
-    title: 'Kamar Mandi',
-    src: '/images/gallery/10-bathroom.png.png',
-  },
-  {
-    id: 5,
-    title: 'Area Makan',
-    src: '/images/gallery/05-dining-area.png',
-  },
-  {
-    id: 6,
-    title: 'Dapur',
-    src: '/images/gallery/06-kitchen.png',
-  },
-  {
-    id: 7,
-    title: 'Area Dapur',
-    src: '/images/gallery/07-kitchen-appliances.png',
-  },
-  {
-    id: 3,
-    title: 'Halaman dan Parkir',
-    src: '/images/gallery/03-halaman-dan-parkir.png.png',
-  },
+  { id: 2, title: 'Eksterior Rumah', src: '/images/gallery/02-eksterior-rumah-akbar-cover.png.png' },
+  { id: 4, title: 'Ruang Keluarga', src: '/images/gallery/04-living-room-main.png' },
+  { id: 8, title: 'Kamar Tidur Utama', src: '/images/gallery/08-bedroom-master.png' },
+  { id: 9, title: 'Kamar Tidur Twin', src: '/images/gallery/09-bedroom-twin.png' },
+  { id: 10, title: 'Kamar Mandi', src: '/images/gallery/10-bathroom.png.png' },
+  { id: 5, title: 'Area Makan', src: '/images/gallery/05-dining-area.png' },
+  { id: 6, title: 'Dapur', src: '/images/gallery/06-kitchen.png' },
+  { id: 7, title: 'Area Dapur', src: '/images/gallery/07-kitchen-appliances.png' },
+  { id: 3, title: 'Halaman dan Parkir', src: '/images/gallery/03-halaman-dan-parkir.png.png' },
 ]
 
+// Tata letak mozaik: foto pertama besar, foto ketiga tinggi, foto terakhir lebar
+const POLA: Record<number, string> = {
+  0: 'col-span-2 row-span-2',
+  2: 'row-span-2',
+  8: 'col-span-2 md:col-span-4',
+}
+
 export default function Gallery() {
-  const [selectedImage, setSelectedImage] =
-    useState<(typeof GALLERY_IMAGES)[0] | null>(null)
+  const [aktif, setAktif] = useState<number | null>(null)
+  const geser = useCallback(
+    (n: number) => setAktif((i) => (i === null ? null : (i + n + GALLERY_IMAGES.length) % GALLERY_IMAGES.length)),
+    [],
+  )
+
+  useEffect(() => {
+    if (aktif === null) return
+    const tombol = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAktif(null)
+      if (e.key === 'ArrowRight') geser(1)
+      if (e.key === 'ArrowLeft') geser(-1)
+    }
+    window.addEventListener('keydown', tombol)
+    const awal = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', tombol)
+      document.body.style.overflow = awal
+    }
+  }, [aktif, geser])
+
+  const foto = aktif === null ? null : GALLERY_IMAGES[aktif]
 
   return (
-    <section id="gallery" className="py-20 bg-light">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="gallery" className="bg-sand pb-20 pt-12 md:pb-28 md:pt-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionTitle eyebrow="Galeri foto" title="Lihat keindahan dan kenyamanan rumahnya.">
+          Sentuh foto untuk memperbesar.
+        </SectionTitle>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold text-primary mb-4">
-            Galeri Foto
-          </h2>
-
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Lihat keindahan dan kenyamanan Rumah Akbar Guest House
-            melalui galeri foto kami
-          </p>
-        </motion.div>
-
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
+        <div className="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:auto-rows-[13rem] md:grid-cols-4 md:gap-4">
           {GALLERY_IMAGES.map((image, index) => (
-            <motion.div
-              key={image.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.3,
-                delay: index * 0.05,
-              }}
-              onClick={() => setSelectedImage(image)}
-              className={`relative overflow-hidden rounded-xl cursor-pointer group shadow-md hover:shadow-xl transition-all duration-300 ${
-                index === 0
-                  ? 'sm:col-span-2 sm:row-span-2 h-[560px]'
-                  : 'h-64'
-              }`}
-            >
-              <Image
-                src={image.src}
-                alt={image.title}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width:768px) 100vw, 25vw"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-              <div className="absolute bottom-4 left-4">
-                <p className="text-white font-bold text-lg drop-shadow-lg">
+            <Reveal key={image.id} delay={(index % 4) * 0.06} className={POLA[index] ?? ''}>
+              <button
+                type="button"
+                onClick={() => setAktif(index)}
+                aria-label={`Perbesar foto: ${image.title}`}
+                className="group relative block h-full w-full overflow-hidden rounded-3xl bg-sand-deep shadow-md shadow-primary/10"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.title}
+                  fill
+                  sizes={index === 0 || index === 8 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw'}
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
+                <span className="absolute bottom-3 left-4 right-4 text-left font-display text-base font-bold text-white drop-shadow md:text-lg">
                   {image.title}
-                </p>
-              </div>
-            </motion.div>
+                </span>
+              </button>
+            </Reveal>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="text-center mt-16">
-          <h3 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-            Tertarik Menginap di Rumah Akbar?
-          </h3>
-
-          <p className="text-gray-600 mb-8 max-w-xl mx-auto">
-            Cek tanggal yang masih tersedia dan pesan langsung,
-            atau hubungi kami lewat WhatsApp untuk harga dan promo.
+        <Reveal className="mx-auto mt-14 max-w-2xl rounded-3xl bg-primary p-8 text-center text-white md:p-10">
+          <h3 className="font-display text-2xl font-extrabold md:text-3xl">Tertarik menginap di Rumah Akbar?</h3>
+          <p className="mx-auto mt-3 max-w-lg text-white/80">
+            Cek tanggal yang masih tersedia dan pesan langsung, atau hubungi kami lewat WhatsApp untuk harga dan promo.
           </p>
-
-          <a
-            href={RESERVASI_URL}
-            className="inline-block px-8 py-4 bg-accent text-primary font-bold rounded-lg hover:bg-accent/90 transition"
-          >
-            📅 Cek Ketersediaan & Pesan
+          <a href={RESERVASI_URL} className="btn-sun mt-6">
+            📅 Cek Ketersediaan &amp; Pesan
           </a>
-        </div>
-
+        </Reveal>
       </div>
 
-      {/* Lightbox */}
-      {selectedImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onClick={() => setSelectedImage(null)}
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+      {foto && aktif !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Galeri foto"
+          className="fixed inset-0 z-[60] flex flex-col bg-ink"
+          onClick={() => setAktif(null)}
         >
-          <motion.div
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-6xl w-full"
-          >
-            <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.title}
-                fill
-                className="object-contain"
-              />
-            </div>
-
-            <p className="text-white text-center mt-4 text-lg font-semibold">
-              {selectedImage.title}
-            </p>
-
+          <div className="flex items-center justify-between p-3 text-white" onClick={(e) => e.stopPropagation()}>
+            <span className="font-semibold">
+              {aktif + 1} / {GALLERY_IMAGES.length} · {foto.title}
+            </span>
             <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 bg-white text-black p-2 rounded-full hover:bg-gray-200 transition"
+              type="button"
+              autoFocus
+              onClick={() => setAktif(null)}
+              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+              aria-label="Tutup"
             >
-              <X size={24} />
+              <X size={22} />
             </button>
-          </motion.div>
-        </motion.div>
+          </div>
+          <div className="relative min-h-0 flex-1" onClick={(e) => e.stopPropagation()}>
+            <Image src={foto.src} alt={foto.title} fill sizes="100vw" className="object-contain" priority />
+          </div>
+          <div className="flex justify-center gap-4 p-4" onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => geser(-1)} className="btn-ghost" aria-label="Foto sebelumnya">
+              <ChevronLeft size={20} /> Sebelumnya
+            </button>
+            <button type="button" onClick={() => geser(1)} className="btn-ghost" aria-label="Foto berikutnya">
+              Berikutnya <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
       )}
     </section>
   )

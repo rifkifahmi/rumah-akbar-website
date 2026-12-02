@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from 'next'
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from 'next/font/google'
 import { PROPERTY_INFO } from '@/lib/constants'
 import './globals.css'
+
+const fontSans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const fontDisplay = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#001F3F',
+  themeColor: '#0B4A63',
 }
 
 export const metadata: Metadata = {
@@ -80,11 +84,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id">
+    <html lang="id" className={`${fontSans.variable} ${fontDisplay.variable}`}>
       <head>
         {/* DNS Prefetch */}
         <link rel="dns-prefetch" href="https://www.google.com" />
-        <link rel="dns-prefetch" href="https://www.youtube.com" />
+        <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+        <link rel="dns-prefetch" href="https://i.ytimg.com" />
         
         {/* Preconnect */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,7 +156,7 @@ sameAs: [
           }}
         />
       </head>
-      <body className="bg-white">
+      <body className="font-sans">
         {children}
       </body>
     </html>

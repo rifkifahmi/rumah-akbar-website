@@ -1,101 +1,42 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { BedDouble, Car, CookingPot, Laptop, ShowerHead, Snowflake, TreePalm, Wifi } from 'lucide-react'
+import { Reveal, SectionTitle } from './ui'
 
 const FACILITIES = [
-  {
-    icon: '🛏️',
-    name: '2 Kamar Tidur',
-    description: 'Nyaman untuk keluarga hingga 4 tamu',
-  },
-  {
-    icon: '🚿',
-    name: '2 Kamar Mandi',
-    description: 'Bersih dan nyaman digunakan selama menginap',
-  },
-  {
-    icon: '❄️',
-    name: 'AC',
-    description: 'Kamar sejuk dan nyaman untuk beristirahat',
-  },
-  {
-    icon: '📶',
-    name: 'WiFi Gratis',
-    description: 'Internet tersedia di seluruh area rumah',
-  },
-  {
-    icon: '🍳',
-    name: 'Dapur Lengkap',
-    description: 'Kompor, rice cooker, blender, kulkas dan perlengkapan masak',
-  },
-  {
-    icon: '💼',
-    name: 'Area Kerja',
-    description: 'Nyaman untuk bekerja selama menginap',
-  },
-  {
-    icon: '🌴',
-    name: 'Hammock & Halaman',
-    description: 'Area santai dengan suasana asri dan rindang',
-  },
-  {
-    icon: '🚗',
-    name: 'Parkir Gratis',
-    description: 'Area parkir luas dan aman di dalam properti',
-  },
+  { icon: BedDouble, name: '2 Kamar Tidur', description: 'Nyaman untuk keluarga hingga 4 tamu' },
+  { icon: ShowerHead, name: '2 Kamar Mandi', description: 'Bersih dan nyaman digunakan selama menginap' },
+  { icon: Snowflake, name: 'AC & TV', description: 'Kamar sejuk dan nyaman untuk beristirahat' },
+  { icon: Wifi, name: 'WiFi Gratis', description: 'Internet tersedia di seluruh area rumah' },
+  { icon: CookingPot, name: 'Dapur Lengkap', description: 'Kompor, rice cooker, blender, kulkas dan perlengkapan masak' },
+  { icon: Laptop, name: 'Area Kerja', description: 'Nyaman untuk bekerja selama menginap' },
+  { icon: TreePalm, name: 'Hammock & Halaman', description: 'Area santai dengan suasana asri dan rindang' },
+  { icon: Car, name: 'Parkir Gratis', description: 'Area parkir luas dan aman di dalam properti' },
 ]
 
 export default function Facilities() {
   return (
-    <section id="facilities" className="py-20 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="facilities" className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionTitle eyebrow="Fasilitas" title="Semua kebutuhan liburan keluarga sudah tersedia." center>
+          Tinggal datang, rumah sudah siap.
+        </SectionTitle>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold text-primary mb-4">
-            Fasilitas Lengkap
-          </h2>
-
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Semua kebutuhan untuk liburan keluarga yang nyaman telah tersedia
-          </p>
-        </motion.div>
-
-        {/* Facilities Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {FACILITIES.map((facility, index) => (
-            <motion.div
-              key={facility.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.05,
-              }}
-              className="bg-light rounded-xl p-6 hover:shadow-lg transition-all duration-300"
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FACILITIES.map(({ icon: Icon, name, description }, index) => (
+            <Reveal
+              key={name}
+              delay={(index % 4) * 0.07}
+              className="group rounded-3xl border border-ink/5 bg-sand p-6 transition hover:-translate-y-1 hover:bg-foam hover:shadow-xl hover:shadow-primary/10"
             >
-              <div className="text-5xl mb-4">
-                {facility.icon}
-              </div>
-
-              <h3 className="text-lg font-bold text-primary mb-2">
-                {facility.name}
-              </h3>
-
-              <p className="text-sm text-gray-600 leading-relaxed">
-                {facility.description}
-              </p>
-            </motion.div>
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-primary text-accent transition group-hover:bg-ocean">
+                <Icon size={28} />
+              </span>
+              <h3 className="mt-5 font-display text-xl font-bold text-primary">{name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">{description}</p>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   )

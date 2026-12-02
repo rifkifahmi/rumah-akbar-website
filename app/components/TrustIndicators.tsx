@@ -1,92 +1,67 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
+import { Reveal } from './ui'
 
-export default function TrustIndicators() {
- const ratings = [
+const RATINGS = [
   {
     platform: 'Google Maps',
-    score: '5,0/5',
-    reviews: '9 Ulasan',
+    score: '5,0',
+    of: '5',
+    reviews: '9 ulasan',
     logo: '/images/Logos/googlemaps.png',
-    url: 'https://maps.app.goo.gl/71U1utDetDFoosc76'
+    url: 'https://maps.app.goo.gl/71U1utDetDFoosc76',
   },
   {
     platform: 'Airbnb',
-    score: '5,0/5',
-    reviews: '2 Ulasan',
+    score: '5,0',
+    of: '5',
+    reviews: '2 ulasan',
     logo: '/images/Logos/airbnb.png',
-    url: 'https://www.airbnb.co.id/rooms/1638853659702945196'
+    url: 'https://www.airbnb.co.id/rooms/1638853659702945196',
   },
   {
     platform: 'Booking.com',
-    score: '9,0/10',
-    reviews: '3 Ulasan',
+    score: '9,0',
+    of: '10',
+    reviews: '3 ulasan',
     logo: '/images/Logos/bookingdotcom.png',
-    url: 'https://www.booking.com/hotel/id/rumah-akbar-villa-taliwang.id.html'
-  }
+    url: 'https://www.booking.com/hotel/id/rumah-akbar-villa-taliwang.id.html',
+  },
 ]
 
+export default function TrustIndicators() {
   return (
-    <section className="py-20 bg-light">
-      <div className="max-w-5xl mx-auto px-4">
-
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-primary mb-4">
-            Dipercaya oleh Tamu
-          </h2>
-
-          <p className="text-gray-600">
-            Penilaian asli dari berbagai platform pemesanan
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ratings.map((item, index) => (
-            <motion.div
-              key={item.platform}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+    <section className="relative z-10 -mt-8 px-4 pb-8 sm:px-6 md:-mt-12">
+      <Reveal className="mx-auto max-w-5xl rounded-3xl bg-white p-3 shadow-2xl shadow-primary/10 ring-1 ring-ink/5">
+        <p className="px-4 pb-2 pt-3 text-center text-sm font-bold uppercase tracking-[0.2em] text-ocean">
+          Dipercaya oleh tamu · penilaian asli dari platform pemesanan
+        </p>
+        <div className="grid divide-ink/10 md:grid-cols-3 md:divide-x">
+          {RATINGS.map((r) => (
+            <a
+              key={r.platform}
+              href={r.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 rounded-2xl p-4 transition hover:bg-foam"
             >
-             <div className="flex justify-center mb-5">
-  <Image
-    src={item.logo}
-    alt={item.platform}
-    width={80}
-height={80}
-className="object-contain h-16 w-auto"
-  />
-</div>
-
-              <h3 className="text-xl font-bold text-primary mb-2">
-                {item.platform}
-              </h3>
-
-              <p className="text-3xl font-bold text-accent mb-2">
-                {item.score}
-              </p>
-<div className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-  ✓ Rating Terverifikasi
-</div>
-            
-
-<a
-  href={item.url}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
->
-  Lihat Ulasan Asli
-</a>
-            </motion.div>
+              <Image src={r.logo} alt={r.platform} width={56} height={56} className="h-14 w-14 shrink-0 object-contain" />
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-3xl font-extrabold leading-none text-primary">
+                  {r.score}
+                  <span className="text-base font-semibold text-ink/50">/{r.of}</span>
+                </div>
+                <div className="mt-1 text-sm text-ink/70">
+                  {r.platform} · {r.reviews}
+                </div>
+              </div>
+              <ArrowUpRight size={20} className="shrink-0 text-ocean transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           ))}
         </div>
-
-      </div>
+      </Reveal>
     </section>
   )
 }

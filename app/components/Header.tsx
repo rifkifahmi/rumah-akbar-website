@@ -1,80 +1,92 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { PROPERTY_INFO } from '@/lib/constants'
+import { RESERVASI_URL } from '@/lib/utils'
+
+const NAV_ITEMS = [
+  { label: 'Galeri', href: '#gallery' },
+  { label: 'Fasilitas', href: '#facilities' },
+  { label: 'Harga', href: '#pricing' },
+  { label: 'Ulasan', href: '#reviews' },
+  { label: 'Lokasi', href: '#location' },
+  { label: 'FAQ', href: '#faq' },
+]
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  const navItems = [
-    { label: 'Beranda', href: '#home' },
-    { label: 'Galeri', href: '#gallery' },
-    { label: 'Fasilitas', href: '#facilities' },
-    { label: 'Harga', href: '#pricing' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Lokasi', href: '#location' },
-  ]
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-  const scrollToSection = (href: string) => {
-    setIsOpen(false)
-    const id = href.replace('#', '')
-    const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const solid = scrolled || open
 
-    return (
-  <header className="hidden md:block fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 shadow-sm">
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary rounded-lg flex items-center justify-center text-white font-bold">
-              RA
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-primary">{PROPERTY_INFO.name}</h1>
-              <p className="text-xs text-gray-500">{PROPERTY_INFO.tagline}</p>
-            </div>
-          </div>
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid ? 'bg-white/90 shadow-sm shadow-ink/5 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#home" className="flex items-center gap-3" aria-label="Rumah Akbar Guest House, ke atas">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent font-display text-lg font-extrabold text-ink">
+            RA
+          </span>
+          <span className={`font-display text-lg font-bold leading-tight transition-colors ${solid ? 'text-primary' : 'text-white'}`}>
+            Rumah Akbar
+            <span className={`hidden text-[11px] font-medium tracking-wider sm:block ${solid ? 'text-ink/60' : 'text-white/80'}`}>
+              GUEST HOUSE · PANTAI BALAD
+            </span>
+          </span>
+        </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-gray-700 hover:text-primary transition-colors font-medium text-sm"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="hidden items-center gap-7 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`text-sm font-semibold transition-colors hover:text-accent ${solid ? 'text-ink/80' : 'text-white/90'}`}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left py-2 px-0 text-gray-700 hover:text-primary transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="flex items-center gap-2">
+          <a href={RESERVASI_URL} className="btn-sun whitespace-nowrap !px-4 !py-2.5 text-sm sm:!px-5">
+            Cek tanggal
+          </a>
+          <button
+            type="button"
+            className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${solid ? 'text-primary' : 'text-white'}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </nav>
+
+      {open && (
+        <div className="border-t border-ink/10 bg-white px-4 pb-5 pt-2 lg:hidden">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3 py-3.5 text-lg font-semibold text-primary hover:bg-foam"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   )
 }

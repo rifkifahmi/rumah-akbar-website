@@ -1,133 +1,78 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { generateWhatsAppUrl } from '@/lib/utils'
+import { Check, Home, MessageCircle, Users, BadgePercent } from 'lucide-react'
+import { RESERVASI_URL, generateWhatsAppUrl } from '@/lib/utils'
+import { Reveal, SectionTitle, Wave } from './ui'
+
+const CHIPS = [
+  { icon: Home, label: 'Seluruh rumah' },
+  { icon: Users, label: 'Hingga 4 tamu' },
+  { icon: BadgePercent, label: 'Bisa nego harga' },
+]
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 bg-light">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section id="pricing" className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-ocean text-white">
+      <Wave className="absolute -top-px left-0 rotate-180 text-white" />
+      <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-accent/25 blur-3xl" />
+      <div className="absolute -left-24 bottom-10 h-72 w-72 rounded-full bg-lagoon/25 blur-3xl" />
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Harga Fleksibel
-          </h2>
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-28 sm:px-6 md:py-36 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <SectionTitle eyebrow="Harga fleksibel" title="Rumah privat untuk keluarga, harga yang bisa disesuaikan." light>
+            Pilihan terbaik untuk keluarga yang ingin menikmati rumah privat dekat Pantai Balad.
+          </SectionTitle>
 
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Pilihan terbaik untuk keluarga yang ingin menikmati rumah privat
-            dekat Pantai Balad dengan harga yang dapat disesuaikan.
-          </p>
-        </motion.div>
-
-        {/* Main Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-3xl bg-primary text-white shadow-2xl"
-        >
-          {/* Accent Glow */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 blur-3xl rounded-full" />
-
-          <div className="relative z-10 p-8 md:p-14">
-
-            {/* Badge */}
-            <div className="inline-block bg-accent text-primary font-bold px-4 py-2 rounded-full mb-8">
-              Rumah Privat untuk Keluarga
-            </div>
-
-            {/* Price */}
-            <div className="text-center mb-10">
-              <p className="text-gray-300 mb-2">
-                Mulai dari
-              </p>
-
-              <h3 className="text-5xl md:text-7xl font-bold text-accent">
-                Rp650.000
-              </h3>
-
-              <p className="text-gray-300 mt-2">
-                per malam
-              </p>
-            </div>
-
-            {/* Benefits */}
-            <div className="grid md:grid-cols-3 gap-4 mb-10">
-
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center">
-                <div className="text-3xl mb-2">🏠</div>
-                <p className="font-semibold">
-                  Seluruh Rumah
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center">
-                <div className="text-3xl mb-2">👨‍👩‍👧‍👦</div>
-                <p className="font-semibold">
-                  Hingga 4 Tamu
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center">
-                <div className="text-3xl mb-2">💰</div>
-                <p className="font-semibold">
-                  Bisa Nego Harga
-                </p>
-              </div>
-
-            </div>
-
-            {/* Promo Box */}
-            <div className="bg-white text-gray-700 rounded-2xl p-6 mb-8">
-
-              <h4 className="font-bold text-primary text-lg mb-3">
-                💡 Dapatkan Penawaran Terbaik
-              </h4>
-
-              <p className="mb-4">
-                Harga dapat berbeda tergantung:
-              </p>
-
-              <ul className="space-y-2">
-                <li>✓ Tanggal menginap</li>
-                <li>✓ Lama menginap</li>
-                <li>✓ Promo Airbnb & Booking.com</li>
-                <li>✓ Jumlah tamu</li>
-              </ul>
-
-              <p className="mt-4 text-sm text-gray-500">
-                Hubungi kami untuk mengecek promo yang sedang tersedia.
-              </p>
-
-            </div>
-
-            {/* CTA */}
-            <div className="text-center">
-              <a
-                href={generateWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block px-10 py-5 bg-accent text-primary font-bold rounded-xl text-lg hover:scale-105 transition-all duration-300 shadow-lg"
-              >
-                📱 Tanya Harga Terbaik
-              </a>
-
-              <p className="text-gray-300 text-sm mt-4">
-                Respon cepat melalui WhatsApp
-              </p>
-            </div>
-
+          <div className="-mt-4 mb-8 flex flex-wrap gap-3">
+            {CHIPS.map(({ icon: Icon, label }) => (
+              <span key={label} className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2 font-semibold ring-1 ring-white/20 backdrop-blur">
+                <Icon size={18} className="text-accent" /> {label}
+              </span>
+            ))}
           </div>
-        </motion.div>
 
+          <Reveal className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur">
+            <h3 className="font-display text-xl font-bold">💡 Dapatkan penawaran terbaik</h3>
+            <p className="mt-2 text-white/80">Harga dapat berbeda tergantung:</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {['Tanggal menginap', 'Lama menginap', 'Promo Airbnb & Booking.com', 'Jumlah tamu'].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Check size={18} className="shrink-0 text-accent" /> {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-white/70">Hubungi kami untuk mengecek promo yang sedang tersedia.</p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1} className="min-w-0 rounded-[2rem] bg-white p-6 text-ink sm:p-8 shadow-2xl shadow-ink/40 md:p-10">
+          <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-extrabold text-ink">
+            Rumah Privat untuk Keluarga
+          </span>
+          <p className="mt-6 text-ink/60">Mulai dari</p>
+          <p className="font-display text-5xl font-extrabold leading-none text-primary sm:text-6xl md:text-7xl">Rp650.000</p>
+          <p className="mt-2 text-ink/60">per malam · seluruh rumah · hingga 4 tamu</p>
+
+          <ul className="mt-6 space-y-2.5 text-ink/80">
+            {['Semua fasilitas sudah termasuk', 'DP 30%, sisa dibayar saat check-in', 'Pembatalan gratis hingga 7 hari sebelum check-in'].map((t) => (
+              <li key={t} className="flex items-start gap-2.5">
+                <Check size={20} className="mt-0.5 shrink-0 text-lagoon" /> {t}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <a href={RESERVASI_URL} className="btn-sun text-lg">
+              📅 Cek Ketersediaan &amp; Pesan
+            </a>
+            <a href={generateWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn-line">
+              <MessageCircle size={20} /> Tanya Harga Terbaik
+            </a>
+          </div>
+          <p className="mt-4 text-center text-sm text-ink/50">Respon cepat melalui WhatsApp</p>
+        </Reveal>
       </div>
+      <Wave className="absolute -bottom-px left-0 text-sand" />
     </section>
   )
 }

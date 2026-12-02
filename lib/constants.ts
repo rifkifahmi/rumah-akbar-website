@@ -121,7 +121,7 @@ export const FAQ = [
   {
     id: 4,
     question: 'Bagaimana proses pemesanan?',
-    answer: 'Anda dapat menghubungi kami melalui WhatsApp untuk memastikan ketersediaan tanggal, melakukan pembayaran, dan mengatur detail check-in.',
+    answer: 'Pilih tanggal di halaman reservasi kami (reservasi.rumahakbar.com), isi data, lalu bayar DP 30% dan kirim foto KTP lewat WhatsApp. Sisa pembayaran dilunasi saat check-in. Anda juga bisa memesan lewat WhatsApp, Airbnb, atau Booking.com.',
   },
   {
     id: 5,
